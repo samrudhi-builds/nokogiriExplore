@@ -4,8 +4,6 @@
 
 **NokogiriExplore** is a menu-driven CLI engine designed to dissect web pages, reverse-engineer HTML structures, and harvest data with precision using XPath and CSS selectors.
 
-**NokogiriExplore** is a menu-driven CLI engine designed to dissect web pages, reverse-engineer HTML structures, and harvest data with precision using XPath and CSS selectors.
-
 ## Overview
 
 Powered by the robust Nokogiri gem, this tool provides a hands-on environment for:
@@ -45,7 +43,7 @@ An **interactive menu-driven tutorial** demonstrating all major Nokogiri feature
 
 **Usage:**
 ```bash
-ruby nokogiri_examples.rb
+bundle exec ruby nokogiri_examples.rb
 ```
 Then select from the interactive menu:
 - Options 1-10: Run individual examples
@@ -64,34 +62,21 @@ An interactive scraper demonstrating practical techniques across multiple scrape
 
 **Usage Options:**
 ```bash
-ruby website_scraper.rb          # Interactive menu
-ruby website_scraper.rb 1        # Scrape Example.com
-ruby website_scraper.rb 2        # Scrape Quotes to Scrape
-ruby website_scraper.rb 3        # Scrape Books to Scrape
-ruby website_scraper.rb 4        # Scrape Hacker News
-ruby website_scraper.rb 5        # Scrape all sites sequentially
+bundle exec ruby website_scraper.rb          # Interactive menu
+bundle exec ruby website_scraper.rb 1        # Scrape Example.com
+bundle exec ruby website_scraper.rb 2        # Scrape Quotes to Scrape
+bundle exec ruby website_scraper.rb 3        # Scrape Books to Scrape
+bundle exec ruby website_scraper.rb 4        # Scrape Hacker News
+bundle exec ruby website_scraper.rb 5        # Scrape all sites sequentially
 ```
 ## Installation and Setup
 
-**Prerequisites:**
-- Ruby installed on your system (version 2.6 or higher recommended)
-- Bundler gem (optional but recommended)
+Use Ruby 3.4 and Bundler. If the `bundle` command is unavailable, run `gem install bundler`.
 
-**Install Nokogiri:**
 ```bash
-gem install nokogiri
-```
-
-**Clone this repository:**
-```bash
-git clone https://github.com/Elysian0987/nokogiriExplore.git
+git clone https://github.com/samrudhi-builds/nokogiriExplore.git
 cd nokogiriExplore
-```
-
-**Verify installation:**
-```bash
-ruby -v                  # Check Ruby version
-gem list nokogiri       # Verify Nokogiri is installed
+bundle install
 ```
 
 ## Complete Nokogiri Reference Guide
@@ -204,13 +189,13 @@ Follow this recommended learning path to build your Nokogiri skills progressivel
 
 **Step 1: Start with the interactive tutorial**
 ```bash
-ruby nokogiri_examples.rb
+bundle exec ruby nokogiri_examples.rb
 ```
 Use the interactive menu to explore examples at your own pace. Start with example 1 (Parsing HTML String) and progress through each example sequentially, or jump to specific topics that interest you. Run option 11 to see all examples in one session. The color-coded output helps distinguish different concepts and results.
 
 **Step 2: Experiment with individual websites**
 ```bash
-ruby website_scraper.rb 2    # Start with the Quotes site
+bundle exec ruby website_scraper.rb 2    # Start with the Quotes site
 ```
 Try modifying the selectors to extract different elements or additional data.
 
@@ -277,12 +262,12 @@ Convert strings to appropriate data types for analysis.
 These websites are specifically designed for learning web scraping.
 
 **Quotes to Scrape**
-- URL: http://quotes.toscrape.com/
+- URL: https://quotes.toscrape.com/
 - Features: Quotes with authors and tags, pagination, login forms
 - Safe for unlimited practice without blocking
 
 **Books to Scrape**
-- URL: http://books.toscrape.com/
+- URL: https://books.toscrape.com/
 - Features: Product listings, ratings, prices, categories
 - Excellent for e-commerce scraping practice
 
@@ -295,10 +280,7 @@ These websites are specifically designed for learning web scraping.
 
 **Issue: "cannot load such file -- nokogiri"**
 
-Solution: Install the Nokogiri gem
-```bash
-gem install nokogiri
-```
+Run `bundle install` from the repository directory, then launch the script with `bundle exec ruby`.
 
 **Issue: Empty results from CSS selector**
 
@@ -318,10 +300,7 @@ Solutions:
 
 **Issue: SSL certificate errors**
 
-Solution: Update OpenSSL or use:
-```ruby
-URI.open(url, ssl_verify_mode: OpenSSL::SSL::VERIFY_NONE)
-```
+Update your system CA certificates and check that Ruby uses an up-to-date OpenSSL installation.
 
 **Issue: Encoding problems with special characters**
 

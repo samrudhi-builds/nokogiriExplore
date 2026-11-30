@@ -8,13 +8,17 @@ USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTM
 # Website Scraper - Practice scraping different sites
 # ============================================================================
 
+def fetch_page(url)
+  URI.open(url, "User-Agent" => USER_AGENT, open_timeout: 5, read_timeout: 10, &:read)
+end
+
 def scrape_example_com
   puts "\n" + "="*70
   puts "Scraping Example.com"
   puts "="*70
   
   url = "https://example.com"
-  html = URI.open(url, "User-Agent" => USER_AGENT).read
+  html = fetch_page(url)
   doc = Nokogiri::HTML(html)
   
   # Extract title
@@ -40,16 +44,18 @@ def scrape_example_com
     href = link['href']
     puts "  - #{text}: #{href}"
   end
+rescue => e
+  warn "Error scraping Example.com: #{e.message}"
 end
 
 def scrape_quotes
   puts "\n" + "="*70
-  puts "Scraping Quotes to Scrape (http://quotes.toscrape.com)"
+  puts "Scraping Quotes to Scrape (https://quotes.toscrape.com)"
   puts "="*70
   
   begin
-    url = "http://quotes.toscrape.com/"
-    html = URI.open(url, "User-Agent" => USER_AGENT).read
+    url = "https://quotes.toscrape.com/"
+    html = fetch_page(url)
     doc = Nokogiri::HTML(html)
     
     # Extract quotes
@@ -74,12 +80,12 @@ end
 
 def scrape_books
   puts "\n" + "="*70
-  puts "Scraping Books to Scrape (http://books.toscrape.com)"
+  puts "Scraping Books to Scrape (https://books.toscrape.com)"
   puts "="*70
   
   begin
-    url = "http://books.toscrape.com/"
-    html = URI.open(url, "User-Agent" => USER_AGENT).read
+    url = "https://books.toscrape.com/"
+    html = fetch_page(url)
     doc = Nokogiri::HTML(html)
     
     # Extract books
@@ -108,7 +114,7 @@ def scrape_hacker_news
   
   begin
     url = "https://news.ycombinator.com/"
-    html = URI.open(url, "User-Agent" => USER_AGENT).read
+    html = fetch_page(url)
     doc = Nokogiri::HTML(html)
     
     # Get story titles
@@ -146,7 +152,8 @@ if __FILE__ == $0
   puts "5. All of the above"
   puts "\nEnter choice (1-5): "
   
-  choice = ARGV[0] || gets.chomp
+  choice = ARGV[0] || $stdin.gets&.chomp
+  exit if choice.nil?
   
   case choice
   when "1"
@@ -163,11 +170,8 @@ if __FILE__ == $0
     scrape_books
     scrape_hacker_news
   else
-    puts "Invalid choice. Running all examples..."
-    scrape_example_com
-    scrape_quotes
-    scrape_books
-    scrape_hacker_news
+    warn "Usage: ruby website_scraper.rb [1-5]"
+    exit 1
   end
   
   puts "\n" + "="*70
