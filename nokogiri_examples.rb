@@ -164,7 +164,7 @@ def example_6
 
   begin
     url = "https://news.ycombinator.com/"
-    html = URI.open(url, "User-Agent" => "Ruby/Nokogiri Tutorial").read
+    html = URI.open(url, "User-Agent" => "Ruby/Nokogiri Tutorial", open_timeout: 5, read_timeout: 10, &:read)
     hn_doc = Nokogiri::HTML(html)
     
     # Get top 5 story titles
@@ -354,7 +354,8 @@ end
 def main
   loop do
     display_menu
-    choice = gets.chomp
+    choice = $stdin.gets&.chomp
+    break if choice.nil?
     
     case choice
     when "1"
@@ -394,7 +395,7 @@ def main
     unless choice == "0"
       puts
       print yellow("Press Enter to return to menu...")
-      gets
+      break unless $stdin.gets
     end
   end
 end
